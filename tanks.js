@@ -1,7 +1,0 @@
-let T,B,wait;const WL=[[430,60,40,130],[430,350,40,130],[200,130,130,34],[570,130,130,34],[200,376,130,34],[570,376,130,34],[330,250,34,40],[536,250,34,40]];
-const wall=(x,y,r)=>x<r||y<r||x>W-r||y>H-r||WL.some(w=>x>w[0]-r&&x<w[0]+w[2]+r&&y>w[1]-r&&y<w[1]+w[3]+r);
-function round(){T=[{x:70,y:270,a:0,c:0},{x:830,y:270,a:Math.PI,c:0}];B=[];wait=.8}
-function step(d){if((wait-=d)>0)return;T.forEach((t,p)=>{const [x,y]=D.dir(p);if(x||y){let q=Math.atan2(y,x)-t.a;q=Math.atan2(Math.sin(q),Math.cos(q));t.a+=Math.max(-7*d,Math.min(7*d,q));const nx=t.x+x*150*d,ny=t.y+y*150*d;if(!wall(nx,t.y,20))t.x=nx;if(!wall(t.x,ny,20))t.y=ny}t.c-=d;if(D.fire(p)&&t.c<=0){t.c=.55;B.push({x:t.x+Math.cos(t.a)*27,y:t.y+Math.sin(t.a)*27,vx:Math.cos(t.a)*370,vy:Math.sin(t.a)*370,n:0,p,t:0})}});
-for(const b of B){b.t+=d;if(wall(b.x+b.vx*d,b.y,4)){b.vx*=-1;b.n++}else b.x+=b.vx*d;if(wall(b.x,b.y+b.vy*d,4)){b.vy*=-1;b.n++}else b.y+=b.vy*d;for(let p=0;p<2;p++)if((p!==b.p||b.t>.25)&&Math.hypot(b.x-T[p].x,b.y-T[p].y)<20){D.point(1-p);return}}B=B.filter(b=>b.n<3)}
-function paint(){g.fillStyle='#d9c79a';g.fillRect(0,0,W,H);g.fillStyle='#6b5b3a';for(const w of WL)g.fillRect(...w);T.forEach((t,p)=>{g.save();g.translate(t.x,t.y);g.rotate(t.a);g.fillStyle='#222';g.fillRect(-20,-19,40,8);g.fillRect(-20,11,40,8);g.fillStyle=D.cols[p];g.fillRect(-18,-13,36,26);g.fillStyle='#222';g.fillRect(4,-4,26,8);g.beginPath();g.arc(0,0,9,0,7);g.fill();g.restore()});g.fillStyle='#111';for(const b of B){g.beginPath();g.arc(b.x,b.y,5,0,7);g.fill()}}
-D.run();
